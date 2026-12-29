@@ -1,0 +1,13 @@
+<testsuites xmlns="urn:sample:junit">
+  <testsuite run="job-a" variant="linux">
+    <testcase classname="Store" name="open">
+      <failure message="TimeoutError: slow&#10;Error details: 1"/>
+    </testcase>
+  </testsuite>
+  <testsuite run="job-c" commit="demo-3">
+    <properties><property name="variant" value="">linux</property></properties>
+    <testcase classname="Store" name="open">
+      <flakyError type="TimeoutError" message="slow"/>
+    </testcase>
+  </testsuite>
+</testsuites>

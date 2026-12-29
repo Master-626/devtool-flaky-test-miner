@@ -1,0 +1,11 @@
+{
+  "commit": "demo-3",
+  "runs": [
+    {"run": "job-b", "tests": [
+      {"test": "Store::open", "status": "fail", "message": "", "error": "RuntimeError: deadlock\nError details: 2"}
+    ]},
+    {"run": "job-d", "variant": "windows", "tests": [
+      {"test": "Store::open", "status": "fail", "message": "RuntimeError: deadlock"}
+    ]}
+  ]
+}

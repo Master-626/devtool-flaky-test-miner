@@ -1,0 +1,176 @@
+{
+  "summary": {
+    "tests": 7,
+    "executions": 16,
+    "passed": 9,
+    "failed": 6,
+    "skipped": 1,
+    "failed_attempts": 10,
+    "missing_commit": 1,
+    "flaky_tests": 3,
+    "clusters": 4
+  },
+  "comparison": {
+    "active_tests": 6,
+    "comparable_tests": 5,
+    "mixed_tests": 2
+  },
+  "warnings": [],
+  "flaky_tests": [
+    {
+      "test": "Index::visible[large]",
+      "score": 3,
+      "passed": 2,
+      "failed": 2,
+      "skipped": 0,
+      "failed_attempts": 3,
+      "flips": [
+        {
+          "commit": "cafe001",
+          "passed": 1,
+          "failed": 1
+        },
+        {
+          "commit": "cafe002",
+          "passed": 1,
+          "failed": 1
+        }
+      ],
+      "retry_passes": 1,
+      "recoveries": [
+        {
+          "commit": "cafe002",
+          "run_id": "build-04",
+          "failed_attempts": 1
+        }
+      ],
+      "clusters": {
+        "C1": 3
+      },
+      "evidence_clusters": {
+        "C1": 3
+      },
+      "cause_cluster": "C1",
+      "suspected_cause": "Timing",
+      "rank": 1
+    },
+    {
+      "test": "Lease::refresh",
+      "score": 2,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "failed_attempts": 2,
+      "flips": [],
+      "retry_passes": 2,
+      "recoveries": [
+        {
+          "commit": null,
+          "run_id": "build-05",
+          "failed_attempts": 1
+        },
+        {
+          "commit": "cafe001",
+          "run_id": "build-01",
+          "failed_attempts": 1
+        }
+      ],
+      "clusters": {
+        "C3": 2
+      },
+      "evidence_clusters": {
+        "C3": 2
+      },
+      "cause_cluster": "C3",
+      "suspected_cause": "Network or service",
+      "rank": 2
+    },
+    {
+      "test": "Search::suggest",
+      "score": 1,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "failed_attempts": 1,
+      "flips": [
+        {
+          "commit": "cafe001",
+          "passed": 1,
+          "failed": 1
+        }
+      ],
+      "retry_passes": 0,
+      "recoveries": [],
+      "clusters": {
+        "C1": 1
+      },
+      "evidence_clusters": {
+        "C1": 1
+      },
+      "cause_cluster": "C1",
+      "suspected_cause": "Timing",
+      "rank": 3
+    }
+  ],
+  "other_failures": [
+    {
+      "test": "Index::size",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "failed_attempts": 1,
+      "reason": "No comparable pass and failure"
+    },
+    {
+      "test": "Token::expiry",
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "failed_attempts": 3,
+      "reason": "No pass observed"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "C1",
+      "signature": "timeouterror: index not ready after <num>s",
+      "failed_attempts": 4,
+      "tests": {
+        "Index::visible[large]": 3,
+        "Search::suggest": 1
+      },
+      "suspected_cause": "Timing",
+      "next_check": "Check readiness signals and compare latency with the timeout."
+    },
+    {
+      "id": "C2",
+      "signature": "assertionerror: expected expired token",
+      "failed_attempts": 3,
+      "tests": {
+        "Token::expiry": 3
+      },
+      "suspected_cause": "Unexpected value",
+      "next_check": "Compare inputs, ordering and random seeds between runs."
+    },
+    {
+      "id": "C3",
+      "signature": "connectionerror: connection refused by <ip>:<num>",
+      "failed_attempts": 2,
+      "tests": {
+        "Lease::refresh": 2
+      },
+      "suspected_cause": "Network or service",
+      "next_check": "Check dependency readiness and correlate service logs."
+    },
+    {
+      "id": "C4",
+      "signature": "expected nonempty index",
+      "failed_attempts": 1,
+      "tests": {
+        "Index::size": 1
+      },
+      "suspected_cause": "Unexpected value",
+      "next_check": "Compare inputs, ordering and random seeds between runs."
+    }
+  ]
+}

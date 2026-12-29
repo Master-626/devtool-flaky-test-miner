@@ -1,0 +1,248 @@
+{
+  "summary": {
+    "tests": 4,
+    "executions": 13,
+    "passed": 5,
+    "failed": 7,
+    "skipped": 1,
+    "failed_attempts": 8,
+    "missing_commit": 0,
+    "flaky_tests": 2,
+    "clusters": 5
+  },
+  "comparison": {
+    "active_tests": 4,
+    "comparable_tests": 3,
+    "mixed_tests": 2
+  },
+  "warnings": [],
+  "flaky_tests": [
+    {
+      "test": "Lease::renew",
+      "score": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 1,
+      "failed_attempts": 2,
+      "flips": [
+        {
+          "commit": "demo-1",
+          "passed": 1,
+          "failed": 1
+        }
+      ],
+      "retry_passes": 1,
+      "recoveries": [
+        {
+          "commit": "demo-1",
+          "run_id": "job-a",
+          "failed_attempts": 1,
+          "variant": {
+            "os": "linux",
+            "python": "3.11"
+          }
+        }
+      ],
+      "clusters": {
+        "C2": 2
+      },
+      "evidence_clusters": {
+        "C2": 2
+      },
+      "cause_cluster": "C2",
+      "suspected_cause": "Network or service",
+      "rank": 1
+    },
+    {
+      "test": "Cache::ready",
+      "score": 1,
+      "passed": 1,
+      "failed": 3,
+      "skipped": 0,
+      "failed_attempts": 3,
+      "flips": [
+        {
+          "commit": "demo-1",
+          "passed": 1,
+          "failed": 1
+        }
+      ],
+      "retry_passes": 0,
+      "recoveries": [],
+      "clusters": {
+        "C1": 2,
+        "C4": 1
+      },
+      "evidence_clusters": {
+        "C4": 1
+      },
+      "cause_cluster": "C4",
+      "suspected_cause": "Timing",
+      "rank": 2
+    }
+  ],
+  "other_failures": [
+    {
+      "test": "Path::join",
+      "passed": 2,
+      "failed": 2,
+      "skipped": 0,
+      "failed_attempts": 2,
+      "reason": "Same-commit disagreement only across variants"
+    },
+    {
+      "test": "Runtime::encode",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "failed_attempts": 1,
+      "reason": "Same-commit disagreement only across variants"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "C1",
+      "signature": "deadlock",
+      "failed_attempts": 2,
+      "tests": {
+        "Cache::ready": 2
+      },
+      "suspected_cause": "Concurrency",
+      "next_check": "Replay with one worker and inspect lock ordering."
+    },
+    {
+      "id": "C2",
+      "signature": "http 503",
+      "failed_attempts": 2,
+      "tests": {
+        "Lease::renew": 2
+      },
+      "suspected_cause": "Network or service",
+      "next_check": "Check dependency readiness and correlate service logs."
+    },
+    {
+      "id": "C3",
+      "signature": "separator mismatch",
+      "failed_attempts": 2,
+      "tests": {
+        "Path::join": 2
+      },
+      "suspected_cause": "Unexpected value",
+      "next_check": "Compare inputs, ordering and random seeds between runs."
+    },
+    {
+      "id": "C4",
+      "signature": "timeout after <num>s",
+      "failed_attempts": 1,
+      "tests": {
+        "Cache::ready": 1
+      },
+      "suspected_cause": "Timing",
+      "next_check": "Check readiness signals and compare latency with the timeout."
+    },
+    {
+      "id": "C5",
+      "signature": "unsupported encoding",
+      "failed_attempts": 1,
+      "tests": {
+        "Runtime::encode": 1
+      },
+      "suspected_cause": "Unknown",
+      "next_check": "Compare complete logs and runner settings for the affected attempts."
+    }
+  ],
+  "matrix": {
+    "group_by": [
+      "os",
+      "python"
+    ],
+    "pooled_comparable_tests": 4,
+    "pooled_mixed_tests": 4,
+    "disagreements": [
+      {
+        "test": "Cache::ready",
+        "commit": "demo-1",
+        "within_variant": true,
+        "variants": [
+          {
+            "variant": {
+              "os": "linux",
+              "python": "3.11"
+            },
+            "passed": 1,
+            "failed": 1
+          },
+          {
+            "variant": {
+              "os": "windows",
+              "python": "3.11"
+            },
+            "passed": 0,
+            "failed": 2
+          }
+        ]
+      },
+      {
+        "test": "Lease::renew",
+        "commit": "demo-1",
+        "within_variant": true,
+        "variants": [
+          {
+            "variant": {
+              "os": "linux",
+              "python": "3.11"
+            },
+            "passed": 1,
+            "failed": 1
+          }
+        ]
+      },
+      {
+        "test": "Path::join",
+        "commit": "demo-1",
+        "within_variant": false,
+        "variants": [
+          {
+            "variant": {
+              "os": "linux",
+              "python": "3.11"
+            },
+            "passed": 2,
+            "failed": 0
+          },
+          {
+            "variant": {
+              "os": "windows",
+              "python": "3.11"
+            },
+            "passed": 0,
+            "failed": 2
+          }
+        ]
+      },
+      {
+        "test": "Runtime::encode",
+        "commit": "demo-1",
+        "within_variant": false,
+        "variants": [
+          {
+            "variant": {
+              "os": "linux",
+              "python": "3.11"
+            },
+            "passed": 1,
+            "failed": 0
+          },
+          {
+            "variant": {
+              "os": "linux",
+              "python": "3.12"
+            },
+            "passed": 0,
+            "failed": 1
+          }
+        ]
+      }
+    ]
+  }
+}

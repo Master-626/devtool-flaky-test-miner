@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="catalog" tests="7" failures="1" errors="2" skipped="1">
+    <properties>
+      <property name="git.commit" value="cafe001"/>
+      <property name="run_id" value="build-01"/>
+    </properties>
+    <testcase classname="Index" name="visible[large]">
+      <error type="TimeoutError" message="Index not ready after 2.5s"/>
+    </testcase>
+    <testcase classname="Index" name="size"/>
+    <testcase classname="Index" name="visible[small]"/>
+    <testcase classname="Search" name="suggest">
+      <error type="TimeoutError" message="Index not ready after 4s"/>
+    </testcase>
+    <testcase classname="Token" name="expiry">
+      <failure type="AssertionError" message="Expected expired token"/>
+      <rerunFailure type="AssertionError" message="Expected expired token"/>
+    </testcase>
+    <testcase classname="Index" name="rebuild"><skipped message="optional"/></testcase>
+    <testcase classname="Lease" name="refresh">
+      <flakyError type="ConnectionError" message="Connection refused by 192.0.2.4:8321"/>
+    </testcase>
+  </testsuite>
+</testsuites>

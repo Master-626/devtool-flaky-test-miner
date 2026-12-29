@@ -1,0 +1,8 @@
+[
+  {"test": "Index::visible[large]", "commit": "cafe002", "run_id": "build-03", "status": "error", "type": "TimeoutError", "message": "Index not ready after 3s"},
+  {"test": "Index::visible[large]", "commit": "cafe002", "run_id": "build-04", "attempt": 2, "status": "pass"},
+  {"test": "Index::visible[large]", "commit": "cafe002", "run_id": "build-04", "attempt": 1, "status": "fail", "type": "TimeoutError", "message": "Index not ready after 1.2s"},
+  {"test": "Index::size", "commit": "cafe002", "run_id": "build-03", "status": "failed", "message": "Expected nonempty index"},
+  {"test": "Lease::refresh", "run_id": "build-05", "attempt": 1, "status": "fail", "type": "ConnectionError", "message": "Connection refused by 192.0.2.32:4001"},
+  {"test": "Lease::refresh", "run_id": "build-05", "attempt": 2, "status": "passed"}
+]

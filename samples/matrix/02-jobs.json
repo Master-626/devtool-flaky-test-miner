@@ -1,0 +1,27 @@
+{
+  "commit": "demo-1",
+  "python": "3.11",
+  "runs": [
+    {
+      "run_id": "job-c", "os": "linux",
+      "tests": [
+        {"test": "Path::join", "status": "pass"},
+        {"test": "Cache::ready", "status": "pass"},
+        {"test": "Lease::renew", "status": "error", "message": "HTTP 503"}
+      ]
+    },
+    {
+      "run_id": "job-d", "os": "windows",
+      "tests": [
+        {"test": "Path::join", "status": "fail", "message": "Separator mismatch"},
+        {"test": "Cache::ready", "status": "error", "message": "Deadlock"}
+      ]
+    },
+    {
+      "run_id": "job-e", "os": "linux", "python": "3.12",
+      "tests": [
+        {"test": "Runtime::encode", "status": "fail", "message": "Unsupported encoding"}
+      ]
+    }
+  ]
+}

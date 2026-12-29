@@ -1,0 +1,13 @@
+<testsuite xmlns="urn:sample:junit" name="catalog" commit="cafe001" run_id="build-02">
+  <testsuite name="read">
+    <testcase classname="Index" name="visible[large]"/>
+    <testcase classname="Index" name="visible[small]"/>
+    <testcase classname="Search" name="suggest"/>
+  </testsuite>
+  <testsuite name="write">
+    <testcase classname="Token" name="expiry">
+      <failure type="AssertionError">Expected expired token</failure>
+    </testcase>
+    <testcase classname="Lease" name="refresh"/>
+  </testsuite>
+</testsuite>

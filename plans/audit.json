@@ -1,0 +1,5 @@
+{
+  "comparisons": [
+    {"test": "Store::open", "commit": "demo-3", "variant": {"variant": "linux"}, "runs": ["job-a", "job-b", "job-c"]}
+  ]
+}

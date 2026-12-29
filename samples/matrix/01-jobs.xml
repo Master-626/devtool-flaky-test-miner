@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites commit="demo-1">
+  <testsuite name="first" run_id="job-a">
+    <properties>
+      <property name="os" value="linux"/>
+      <property name="python" value="3.11"/>
+    </properties>
+    <testcase classname="Path" name="join"/>
+    <testcase classname="Cache" name="ready"><error message="Timeout after 2s"/></testcase>
+    <testcase classname="Runtime" name="encode"/>
+    <testcase classname="Lease" name="renew"><flakyError message="HTTP/1.1 503"/></testcase>
+  </testsuite>
+  <testsuite name="second" run_id="job-b">
+    <properties>
+      <property name="os">windows</property>
+      <property name="python">3.11</property>
+    </properties>
+    <testcase classname="Path" name="join"><failure message="Separator mismatch"/></testcase>
+    <testcase classname="Cache" name="ready"><error message="Deadlock"/></testcase>
+    <testcase classname="Lease" name="renew"><skipped/></testcase>
+  </testsuite>
+</testsuites>

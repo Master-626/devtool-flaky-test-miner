@@ -1,0 +1,206 @@
+{
+  "summary": {
+    "tests": 1,
+    "executions": 4,
+    "passed": 1,
+    "failed": 3,
+    "skipped": 0,
+    "failed_attempts": 4,
+    "missing_commit": 0,
+    "flaky_tests": 1,
+    "clusters": 2
+  },
+  "comparison": {
+    "active_tests": 1,
+    "comparable_tests": 1,
+    "mixed_tests": 1
+  },
+  "warnings": [],
+  "flaky_tests": [
+    {
+      "test": "Store::open",
+      "score": 2,
+      "passed": 1,
+      "failed": 3,
+      "skipped": 0,
+      "failed_attempts": 4,
+      "flips": [
+        {
+          "commit": "demo-3",
+          "passed": 1,
+          "failed": 2
+        }
+      ],
+      "retry_passes": 1,
+      "recoveries": [
+        {
+          "commit": "demo-3",
+          "run_id": "job-c",
+          "failed_attempts": 1,
+          "variant": {
+            "variant": "linux"
+          }
+        }
+      ],
+      "clusters": {
+        "C1": 2,
+        "C2": 2
+      },
+      "evidence_clusters": {
+        "C2": 2,
+        "C1": 1
+      },
+      "cause_cluster": "C2",
+      "suspected_cause": "Timing",
+      "rank": 1
+    }
+  ],
+  "other_failures": [],
+  "clusters": [
+    {
+      "id": "C1",
+      "signature": "runtimeerror: deadlock",
+      "failed_attempts": 2,
+      "tests": {
+        "Store::open": 2
+      },
+      "suspected_cause": "Concurrency",
+      "next_check": "Replay with one worker and inspect lock ordering."
+    },
+    {
+      "id": "C2",
+      "signature": "timeouterror: slow",
+      "failed_attempts": 2,
+      "tests": {
+        "Store::open": 2
+      },
+      "suspected_cause": "Timing",
+      "next_check": "Check readiness signals and compare latency with the timeout."
+    }
+  ],
+  "matrix": {
+    "group_by": [
+      "variant"
+    ],
+    "pooled_comparable_tests": 1,
+    "pooled_mixed_tests": 1,
+    "disagreements": [
+      {
+        "test": "Store::open",
+        "commit": "demo-3",
+        "within_variant": true,
+        "variants": [
+          {
+            "variant": {
+              "variant": "linux"
+            },
+            "passed": 1,
+            "failed": 2
+          },
+          {
+            "variant": {
+              "variant": "windows"
+            },
+            "passed": 0,
+            "failed": 1
+          }
+        ]
+      }
+    ]
+  },
+  "expectations": {
+    "complete": true,
+    "counts": {
+      "pass": 1,
+      "fail": 2,
+      "skip": 0,
+      "missing": 0
+    },
+    "comparisons": [
+      {
+        "test": "Store::open",
+        "commit": "demo-3",
+        "variant": {
+          "variant": "linux"
+        },
+        "runs": {
+          "job-a": "fail",
+          "job-b": "fail",
+          "job-c": "pass"
+        },
+        "complete": true
+      }
+    ]
+  },
+  "details": {
+    "supporting_runs": [
+      {
+        "test": "Store::open",
+        "commit": "demo-3",
+        "variant": {
+          "variant": "linux"
+        },
+        "run_id": "job-a",
+        "basis": "mixed_failure",
+        "clusters": {
+          "C2": 1
+        }
+      },
+      {
+        "test": "Store::open",
+        "commit": "demo-3",
+        "variant": {
+          "variant": "linux"
+        },
+        "run_id": "job-b",
+        "basis": "mixed_failure",
+        "clusters": {
+          "C1": 1
+        }
+      },
+      {
+        "test": "Store::open",
+        "commit": "demo-3",
+        "variant": {
+          "variant": "linux"
+        },
+        "run_id": "job-c",
+        "basis": "retry_pass",
+        "clusters": {
+          "C2": 1
+        }
+      }
+    ],
+    "planned_defaults": {
+      "counts": {
+        "any": 2,
+        "commit": 1,
+        "variant": 1
+      },
+      "slots": [
+        {
+          "test": "Store::open",
+          "commit": "demo-3",
+          "variant": {
+            "variant": "linux"
+          },
+          "run_id": "job-a",
+          "fields": [
+            "commit"
+          ]
+        },
+        {
+          "test": "Store::open",
+          "commit": "demo-3",
+          "variant": {
+            "variant": "linux"
+          },
+          "run_id": "job-b",
+          "fields": [
+            "variant"
+          ]
+        }
+      ]
+    }
+  }
+}

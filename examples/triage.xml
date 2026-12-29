@@ -1,0 +1,24 @@
+<testsuites>
+  <testsuite name="first" commit="A" run_id="a1">
+    <testcase classname="Ledger" name="post"><error>Traceback
+Exception: deadlock</error></testcase>
+    <testcase classname="Catalog" name="find"><failure message="HTTP/1.1 404"/></testcase>
+  </testsuite>
+  <testsuite name="second" commit="A" run_id="a2">
+    <testcase classname="Ledger" name="post"><error>Traceback
+Exception: deadlock</error></testcase>
+  </testsuite>
+  <testsuite name="third" commit="B" run_id="b1">
+    <testcase classname="Ledger" name="post"><error>Traceback
+Exception: timeout</error></testcase>
+  </testsuite>
+  <testsuite name="fourth" commit="B" run_id="b2">
+    <testcase classname="Ledger" name="post"/>
+  </testsuite>
+  <testsuite name="east">
+    <testcase classname="Delivery" name="send"><error message="HTTP/1.1 503"/></testcase>
+  </testsuite>
+  <testsuite name="west">
+    <testcase classname="Delivery" name="send"/>
+  </testsuite>
+</testsuites>
